@@ -864,9 +864,29 @@ plotar_trajetoria:
 	ja .trajetoria_vermelha
     
     
-.trajetoria_verde:
-    mov byte [cor], verde
+.trajetoria_normal:
+	push ax
+	mov al, byte [colorido]
+    mov byte [cor], al 
+	inc al
+	cmp al, branco_intenso
+	je .preto
+
+	cmp al, vermelho
+	jne .coloridinho
+	inc al
+
+.coloridinho
+	mov byte[colorido], al
+	pop ax
     jmp .plotar
+
+.preto
+	mov byte [colorido], preto
+	mov byte [cor], preto
+	pop ax
+	jmp .plotar
+
 
 .trajetoria_vermelha
     mov byte [cor], vermelho
@@ -1186,6 +1206,7 @@ altura		dw 		0
 scanner 	db 		0
 seno		dw 		0
 mem 		dw		0
+colorido 	db		0
 vx          dw 		0
 vy          dw 		0
 px          dw 		0
